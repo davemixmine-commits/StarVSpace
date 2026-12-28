@@ -5,6 +5,17 @@ on:
     branches: [ main, master ]
     tags: [ 'v*' ]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS Runner Image"
+        required: false
+        default: "macos-26"
+        type: choice
+        options:
+          - macos-26
+          - macos-26-intel
+          - macos-15
+          - macos-15-intel
 
 permissions:
   contents: write
@@ -12,7 +23,7 @@ permissions:
 jobs:
   build-ipa:
     name: Compile StarVSpace (.ipa)
-    runs-on: macos-15-intel
+    runs-on: ${{ inputs.runner || 'macos-26' }}
 
     steps:
       - name: Checkout repository
