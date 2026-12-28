@@ -73,6 +73,7 @@ final class SpatialState: ObservableObject {
     @Published var glassesResolutionText: String = "未连接眼镜"
     @Published var is3DSBSResolutionDetected: Bool = false
     @Published var showLocalPreviewOnPhone: Bool = false
+    @Published var displayDebugInfo: String = "等待检测..."
 
     // MARK: - Tracking & Spatial Tuning
     @Published var trackingMode: TrackingMode = .anchor3DoF

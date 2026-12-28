@@ -624,7 +624,13 @@ struct SpatialSettingsSheet: View {
                     }
                 }
 
-                Section("本机调试") {
+                Section("外接眼镜诊断") {
+                    Text(state.displayDebugInfo)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Button("重新检测 StarV View 外接屏") {
+                        ExternalDisplayManager.shared.refreshExternalDisplays()
+                    }
                     Button("在 iPhone 屏幕上打开 3DoF 空间预览") {
                         dismiss()
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {

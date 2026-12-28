@@ -34,6 +34,12 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                 sessionRole: connectingSceneSession.role
             )
         }
+        if connectingSceneSession.role == .windowExternalDisplay {
+            return UISceneConfiguration(
+                name: "Glasses Display Legacy Configuration",
+                sessionRole: connectingSceneSession.role
+            )
+        }
         return UISceneConfiguration(
             name: "Phone Configuration",
             sessionRole: connectingSceneSession.role

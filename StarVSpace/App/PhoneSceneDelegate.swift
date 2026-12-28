@@ -16,9 +16,12 @@ final class PhoneSceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.rootViewController = UIHostingController(rootView: PhoneControlView())
         window.makeKeyAndVisible()
         self.window = window
+
+        ExternalDisplayManager.shared.startMonitoring()
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
         HeadTrackingManager.shared.startTracking()
+        ExternalDisplayManager.shared.refreshExternalDisplays()
     }
 }
