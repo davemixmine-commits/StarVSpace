@@ -1,0 +1,40 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Build StarVSpace Unsigned IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen and generate Xcode project
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build unsigned iOS app
+        script: |
+          xcodebuild \
+            -project StarVSpace.xcodeproj \
+            -scheme StarVSpace \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package unsigned IPA
+        script: |
+          APP_PATH="build/Build/Products/Release-iphoneos/StarVSpace.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Error: StarVSpace.app not found at $APP_PATH"
+            exit 1
+          fi
+          rm -rf Payload StarVSpace-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry StarVSpace-unsigned.ipa Payload
+          ls -lh StarVSpace-unsigned.ipa
+    artifacts:
+      - StarVSpace-unsigned.ipa
